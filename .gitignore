@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+.firebase
+*.log
+# Datos personales exportados de la rutina vieja: se importan desde Config, no van al repo.
+import/
+.vault

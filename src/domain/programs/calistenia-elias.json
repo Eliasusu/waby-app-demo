@@ -1,0 +1,332 @@
+{
+  "id": "calistenia-elias",
+  "name": "Calistenia por bloques",
+  "defaultStart": "2026-10-26",
+  "exercises": {
+    "dominada": { "name": "Dominada", "metricType": "REPS", "load": "ADDED", "pattern": "PULL" },
+    "dominada_banda": { "name": "Dominada con banda", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "PULL" },
+    "remo_anillas": { "name": "Remo en anillas", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "PULL" },
+    "fl_rows": { "name": "Front lever rows o raises", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "PULL" },
+    "dip": { "name": "Dip", "metricType": "REPS", "load": "ADDED", "pattern": "PUSH" },
+    "dip_anillas": { "name": "Dip en anillas", "metricType": "REPS", "load": "ADDED", "pattern": "PUSH" },
+    "flexion": { "name": "Flexión", "metricType": "REPS", "load": "ADDED", "pattern": "PUSH" },
+    "flexion_anillas": { "name": "Flexión en anillas", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "PUSH" },
+    "hspu": { "name": "HSPU en pared", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "PUSH" },
+    "rdl_bstance": { "name": "Peso muerto rumano B-stance", "metricType": "REPS", "load": "EXTERNAL", "perSide": true, "defaultKg": 40, "pattern": "LEGS" },
+    "bulgara": { "name": "Búlgara", "metricType": "REPS", "load": "ADDED", "perSide": true, "pattern": "LEGS" },
+    "nordic": { "name": "Nordic curl", "metricType": "REPS", "load": "BODYWEIGHT", "pattern": "LEGS" },
+    "handstand": { "name": "Handstand libre", "metricType": "TIME", "load": "BODYWEIGHT", "pattern": "SKILL" },
+    "fl_hold": { "name": "Front lever", "metricType": "TIME", "load": "BODYWEIGHT", "pattern": "SKILL" },
+    "tuck_planche": { "name": "Tuck planche", "metricType": "TIME", "load": "BODYWEIGHT", "pattern": "SKILL" },
+    "planche_lean": { "name": "Planche lean", "metricType": "TIME", "load": "BODYWEIGHT", "pattern": "SKILL" },
+    "lsit": { "name": "L-sit", "metricType": "TIME", "load": "BODYWEIGHT", "pattern": "CORE" }
+  },
+  "assessments": [
+    { "key": "dominadas", "name": "Dominadas", "exerciseId": "dominada", "related": ["dominada"] },
+    { "key": "hspu", "name": "HSPU en pared", "exerciseId": "hspu", "related": ["hspu"] },
+    { "key": "dips", "name": "Dips en anillas", "exerciseId": "dip_anillas", "related": ["dip", "dip_anillas"] },
+    { "key": "flexiones", "name": "Flexiones", "exerciseId": "flexion", "related": ["flexion"] },
+    { "key": "hs", "name": "Handstand libre", "exerciseId": "handstand", "related": ["handstand"] },
+    { "key": "fl", "name": "Front lever", "exerciseId": "fl_hold", "related": ["fl_hold"] },
+    { "key": "pl", "name": "Tuck planche", "exerciseId": "tuck_planche", "related": ["tuck_planche"] },
+    { "key": "lsit", "name": "L-sit", "exerciseId": "lsit", "related": ["lsit"] }
+  ],
+  "templates": {
+    "cal": { "key": "cal", "tag": "Inicio", "kind": "info", "name": "Entrada en calor (8 min)", "presc": "Temperatura, hombros, escápulas, muñecas, German hang y piernas", "guide": "warmup" },
+    "rdl": { "key": "rdl", "tag": "Piernas", "exerciseId": "rdl_bstance", "name": "Peso muerto rumano B-stance, barra de 40 kg", "sets": { "base": 4, "deload": 2 }, "presc": { "base": "3–4 × 8–12 por pierna", "deload": "2 × 8 por pierna" }, "note": "Bajada de 3 s, izquierda primero. La 4ª serie es opcional. Con 3 × 12 en las dos piernas, pasás a rumano a una pierna." },
+    "bulg": { "key": "bulg", "tag": "Piernas", "exerciseId": "bulgara", "name": "Búlgara con mochila", "sets": { "base": 4, "deload": 2 }, "presc": { "base": "3–4 × 8–12 por pierna", "deload": "2 × 8 por pierna" }, "note": "Pie de atrás en la silla, izquierda primero. Con 3 × 12, sumás 2,5–3 kg a la mochila." },
+    "nordic": { "key": "nordic", "tag": "Piernas", "exerciseId": "nordic", "name": "Nordic curl", "sets": { "base": 4, "deload": 2 }, "presc": { "base": "3–4 × 4–6", "deload": "2 × 4" }, "note": "Bajada lo más lenta posible." },
+    "hss": { "key": "hss", "exerciseId": "handstand", "name": "Handstand libre", "sets": 5, "presc": { "base": "10 min, series de 9–12 s", "deload": "5 min" } },
+    "hspu_s": { "key": "hspu", "exerciseId": "hspu", "name": "HSPU en pared", "sets": 4, "presc": { "base": "4 × 3–5", "deload": "2 × 3" } },
+    "flh": { "key": "flh", "exerciseId": "fl_hold", "name": "Front lever (tuck o adv tuck)", "sets": 4, "presc": { "base": "Según tu máximo en Prilepin", "deload": "2 series" } },
+    "flr": { "key": "flr", "exerciseId": "fl_rows", "name": "Front lever rows o raises", "sets": 3, "presc": { "base": "3 × 5–8", "deload": "2 × 5" } },
+    "plh": { "key": "plh", "exerciseId": "tuck_planche", "name": "Tuck planche", "sets": 4, "presc": { "base": "Según tu máximo en Prilepin", "deload": "2 series" } },
+    "pll": { "key": "pll", "exerciseId": "planche_lean", "name": "Planche leans", "sets": 3, "presc": { "base": "3 × 15–20 s", "deload": "2 × 15 s" } },
+    "lsit": { "key": "lsit", "exerciseId": "lsit", "name": "L-sit", "sets": 4, "presc": { "base": "4 × 10–15 s", "deload": "2 × 10–15 s" } }
+  },
+  "mesocycles": [
+    {
+      "id": "base",
+      "name": "Base",
+      "weeks": 6,
+      "deloadWeek": 6,
+      "weekNotes": {
+        "1": "Calibración: buscá los pesos y las reps de arranque, sin ir al fallo.",
+        "6": "Semana de descarga y test: lunes y martes a la mitad, jueves test de fuerza y sábado test de isométricos. Los resultados van en Metas.",
+        "default": "A1/A2: alternás una serie de cada uno con 90 s de descanso. Cortá cada serie a 1–2 reps del fallo."
+      },
+      "guide": ["semana", "sesion", "descarga", "discos"],
+      "slots": [
+        { "id": "A-lun", "day": "A", "weekday": 1 },
+        { "id": "B-mar", "day": "B", "weekday": 2 },
+        { "id": "A-jue", "day": "A", "weekday": 4 },
+        { "id": "B-vie", "day": "B", "weekday": 5 },
+        { "id": "S", "day": "S", "weekday": 6 }
+      ],
+      "days": {
+        "A": {
+          "name": "Día A",
+          "items": [
+            { "key": "calA", "tag": "Inicio", "kind": "info", "name": "Movilidad + handstand en pared", "presc": "5 min", "guide": "warmup" },
+            { "key": "dom", "tag": "A1", "short": "Dominadas lastradas", "exerciseId": "dominada", "name": "Dominadas lastradas", "sets": 4, "presc": ["Calibración: peso para 6 reps · 4 × 4", "Mismo peso · 4 × 5", "+2,5 kg · 4 × 4", "Mismo peso · 4 × 5", "+2,5 kg · 4 × 4–5", "Descarga: mismo peso · 2 × 4"] },
+            { "key": "dip", "tag": "A2", "short": "Dips lastrados", "exerciseId": "dip", "name": "Dips lastrados", "sets": 4, "presc": ["Calibración: peso para 6 reps · 4 × 4", "Mismo peso · 4 × 5", "+2,5 kg · 4 × 4", "Mismo peso · 4 × 5", "+2,5 kg · 4 × 4–5", "Descarga: mismo peso · 2 × 4"], "note": "Al cinturón de las dominadas le sumás discos." },
+            { "key": "rdl", "tag": "B", "exerciseId": "rdl_bstance", "name": "Peso muerto rumano B-stance, barra de 40 kg", "sets": 3, "presc": { "base": "3 × 8–12 por pierna", "deload": "2 × 8 por pierna" }, "note": "Bajada de 3 s, izquierda primero. Con 3 × 12 en las dos piernas, pasás a rumano a una pierna." }
+          ]
+        },
+        "B": {
+          "name": "Día B",
+          "items": [
+            { "key": "hs", "tag": "Inicio", "exerciseId": "handstand", "name": "Movilidad + handstand libre", "sets": { "base": 5, "deload": 3 }, "presc": { "base": "5 × 9–12 s", "deload": "3 × 9–12 s" }, "note": "Cuando tu máximo pase los 19 s, subís a series de 12–16 s." },
+            { "key": "hspu", "tag": "A1", "short": "HSPU", "exerciseId": "hspu", "name": "HSPU en pared", "sets": 4, "presc": { "base": "4 × 3–5", "deload": "2 × 3" } },
+            { "key": "remo", "tag": "A2", "short": "Remo", "exerciseId": "remo_anillas", "name": "Remo en anillas, pies elevados", "sets": 4, "presc": { "base": "4 × 6–8", "deload": "2 × 6" } },
+            { "key": "bulg", "tag": "B", "exerciseId": "bulgara", "name": "Búlgara con mochila", "sets": 3, "presc": { "base": "3 × 8–12 por pierna", "deload": "2 × 8 por pierna" }, "note": "Pie de atrás en la silla, izquierda primero. Con 3 × 12, sumás 2,5–3 kg a la mochila." }
+          ]
+        },
+        "S": {
+          "name": "Sábado · skills",
+          "items": [
+            { "use": "flh", "tag": "1" },
+            { "use": "flr", "tag": "2" },
+            { "use": "plh", "tag": "3" },
+            { "use": "pll", "tag": "4" },
+            { "use": "hss", "tag": "5" },
+            { "use": "lsit", "tag": "6" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fuerza",
+      "name": "Fuerza",
+      "weeks": 7,
+      "deloadWeek": 7,
+      "weekNotes": {
+        "1": "Calibración: el lunes buscás tu peso de 5 reps y el miércoles el de 7, con series de aproximación de 3 reps.",
+        "7": "Semana de descarga y test: la mitad de reps y series, mismos pesos. El viernes, test de dominadas con peso corporal; anotalo en Metas.",
+        "default": "EMOM: minuto impar tracción, minuto par empuje. A1/A2: alternás con 90 s de descanso."
+      },
+      "guide": ["semana", "sesion", "pesos", "descarga", "discos"],
+      "slots": [
+        { "id": "L", "day": "L", "weekday": 1 },
+        { "id": "Mi", "day": "Mi", "weekday": 3 },
+        { "id": "V", "day": "V", "weekday": 5 },
+        { "id": "S", "day": "S", "weekday": 6 }
+      ],
+      "days": {
+        "L": {
+          "name": "Lunes",
+          "items": [
+            { "use": "cal" },
+            { "key": "fz_dom_emom", "tag": "Impar", "short": "Dominadas lastradas (EMOM, peso de 5)", "exerciseId": "dominada", "kind": "emom", "name": "Dominadas lastradas, peso de 5 reps", "presc": ["1 rep por minuto (10 reps)", "1-2-1-2… (15 reps)", "1-2-1-2… (15 reps)", "2 reps por minuto (20 reps)", "2-3-2-3… (25 reps)", "2-3-2-3… (25 reps)", "Descarga: 1 rep por minuto (10 reps)"], "note": "EMOM alternado de 20 min: minutos impares. Semana 1: buscá tu peso de 5 reps con series de aproximación de 3." },
+            { "key": "fz_flex", "tag": "Par", "short": "Flexiones con mochila", "exerciseId": "flexion", "kind": "emom", "name": "Flexiones lastradas con mochila", "presc": { "base": "6–8 por minuto", "deload": "5 min, 6 por minuto" }, "note": "Minutos pares. Elegí un peso con el que las 10 series de 6–8 salgan sin fallar." },
+            { "use": "rdl" }
+          ]
+        },
+        "Mi": {
+          "name": "Miércoles",
+          "items": [
+            { "use": "cal" },
+            { "key": "fz_dom_7", "tag": "A1", "short": "Dominadas lastradas (peso de 7)", "exerciseId": "dominada", "name": "Dominadas lastradas, peso de 7 reps", "sets": [4, 5, 4, 5, 4, 5, 3], "presc": ["4 × 3", "5 × 3", "4 × 4", "5 × 4", "4 × 5", "5 × 5", "Descarga: 3 × 3"], "note": "Unos 2,5–5 kg menos que tu peso de 5. Semana 1: confirmalo con series de aproximación." },
+            { "key": "fz_rdip", "tag": "A2", "short": "Dips en anillas", "exerciseId": "dip_anillas", "name": "Dips en anillas", "sets": { "base": 4, "deload": 2 }, "presc": { "base": "4 × 6–8", "deload": "2 × 6" }, "note": "Con 8 en todas las series, sumás 2,5 kg de lastre." },
+            { "use": "bulg" }
+          ]
+        },
+        "V": {
+          "name": "Viernes",
+          "items": [
+            { "use": "cal" },
+            { "key": "fz_dom_bw", "tag": "A1", "short": "Dominadas peso corporal", "exerciseId": "dominada", "loaded": false, "name": "Dominadas con peso corporal", "sets": [3, 4, 3, 4, 3, 4, 1], "presc": ["3 × 8", "4 × 8", "3 × 10", "4 × 10", "3 × 12", "4 × 12", "Test: 1 serie al máximo"], "note": "Series limpias, sin llegar al fallo. En la semana 7 es el test: una serie al máximo." },
+            { "key": "fz_rdip_l", "tag": "A2", "short": "Dips en anillas lastrados", "exerciseId": "dip_anillas", "name": "Dips en anillas lastrados, peso de 5 reps", "sets": [4, 5, 4, 5, 4, 5, 3], "presc": ["4 × 3", "5 × 3", "4 × 4", "5 × 4", "4 × 5", "5 × 5", "Descarga: 3 × 3"], "note": "Semana 1: buscá tu peso de 5 reps en anillas, probablemente entre +5 y +8 kg." },
+            { "use": "nordic" }
+          ]
+        },
+        "S": {
+          "name": "Sábado · skills",
+          "items": [
+            { "use": "hss", "tag": "1" },
+            { "use": "hspu_s", "tag": "2" },
+            { "use": "flh", "tag": "3" },
+            { "use": "flr", "tag": "4" },
+            { "use": "plh", "tag": "5" },
+            { "use": "pll", "tag": "6" },
+            { "use": "lsit", "tag": "7" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "resistencia",
+      "name": "Resistencia",
+      "weeks": 7,
+      "deloadWeek": 7,
+      "weekNotes": {
+        "1": "Calibración: elegí la banda con la que llegás a unas 20 dominadas y la variante de flexiones en anillas con la que llegás a unas 12.",
+        "7": "Semana de descarga y test: la mitad de reps y series. El viernes, test de dominadas sin banda; anotalo en Metas.",
+        "default": "EMOM: minuto impar tracción, minuto par empuje. A1/A2: alternás con 90 s de descanso."
+      },
+      "guide": ["semana", "sesion", "pesos", "descarga"],
+      "slots": [
+        { "id": "L", "day": "L", "weekday": 1 },
+        { "id": "Mi", "day": "Mi", "weekday": 3 },
+        { "id": "V", "day": "V", "weekday": 5 },
+        { "id": "S", "day": "S", "weekday": 6 }
+      ],
+      "days": {
+        "L": {
+          "name": "Lunes",
+          "items": [
+            { "use": "cal" },
+            { "key": "rs_dom_bw", "tag": "A1", "short": "Dominadas cerca del fallo", "exerciseId": "dominada", "loaded": false, "name": "Dominadas con peso corporal, cerca del fallo", "sets": [3, 4, 3, 4, 3, 4, 2], "presc": ["3 × 8", "4 × 8", "3 × 12", "4 × 12", "3 × 15", "4 × 15", "Descarga: 2 × 8"] },
+            { "key": "rs_flex", "tag": "A2", "short": "Flexiones", "exerciseId": "flexion", "loaded": false, "name": "Flexiones con peso corporal", "sets": [3, 4, 3, 4, 3, 4, 2], "presc": ["3 × 20", "4 × 20", "3 × 25", "4 × 25", "3 × 30", "4 × 30", "Descarga: 2 × 20"] },
+            { "use": "rdl" }
+          ]
+        },
+        "Mi": {
+          "name": "Miércoles",
+          "items": [
+            { "use": "cal" },
+            { "key": "rs_dom_emom", "tag": "Impar", "short": "Dominadas (EMOM)", "exerciseId": "dominada", "loaded": false, "kind": "emom", "name": "Dominadas con peso corporal", "presc": ["6-4-2-6-4-2-6-4-2-6 (42 reps)", "6-4-6-4… (50 reps)", "6 por minuto (60 reps)", "8-6-4-8-6-4-8-6-4-8 (62 reps)", "8-6-8-6… (70 reps)", "8 por minuto (80 reps)", "Descarga: 5 min, 6 por minuto"], "note": "EMOM alternado de 20 min: minutos impares." },
+            { "key": "rs_rdip_emom", "tag": "Par", "short": "Dips en anillas (EMOM)", "exerciseId": "dip_anillas", "loaded": false, "kind": "emom", "name": "Dips en anillas", "presc": ["6-4-2-6-4-2-6-4-2-6 (42 reps)", "6-4-6-4… (50 reps)", "6 por minuto (60 reps)", "8-6-4-8-6-4-8-6-4-8 (62 reps)", "8-6-8-6… (70 reps)", "8 por minuto (80 reps)", "Descarga: 5 min, 6 por minuto"], "note": "Minutos pares, con la misma secuencia." },
+            { "use": "bulg" }
+          ]
+        },
+        "V": {
+          "name": "Viernes",
+          "items": [
+            { "use": "cal" },
+            { "key": "rs_dom_band", "tag": "A1", "short": "Dominadas con banda", "exerciseId": "dominada_banda", "name": "Dominadas con banda", "sets": [3, 4, 3, 4, 3, 4, 1], "presc": ["3 × 20", "4 × 20", "3 × 25", "4 × 25", "3 × 30", "4 × 30", "Test: 1 serie al máximo sin banda"], "note": "Semana 1: elegí la banda con la que llegás a unas 20. En la semana 7 es el test sin banda." },
+            { "key": "rs_ringpush", "tag": "A2", "short": "Flexiones en anillas", "exerciseId": "flexion_anillas", "name": "Flexiones en anillas (RTO o pies elevados), cerca del fallo", "sets": [3, 4, 3, 4, 3, 4, 2], "presc": ["3 × 8", "4 × 8", "3 × 12", "4 × 12", "3 × 15", "4 × 15", "Descarga: 2 × 8"], "note": "Semana 1: elegí la variante con la que llegás a unas 12." },
+            { "use": "nordic" }
+          ]
+        },
+        "S": {
+          "name": "Sábado · skills",
+          "items": [
+            { "use": "hss", "tag": "1" },
+            { "use": "hspu_s", "tag": "2" },
+            { "use": "flh", "tag": "3" },
+            { "use": "flr", "tag": "4" },
+            { "use": "plh", "tag": "5" },
+            { "use": "pll", "tag": "6" },
+            { "use": "lsit", "tag": "7" }
+          ]
+        }
+      }
+    }
+  ],
+  "guide": {
+    "semana": {
+      "title": "Semana tipo",
+      "list": [
+        "Bloque base: día A lunes y jueves, día B martes y viernes, de 5:15 a 5:45.",
+        "Bloques de fuerza y resistencia: lunes, miércoles y viernes de 5:20 a 6:10. Martes, jueves y domingo, descanso.",
+        "Sábado: skills y HSPU, con el running antes o después si da.",
+        "Si se te corre un día, hacé el que sigue pendiente: la app te propone siempre la próxima sesión sin hacer de la semana."
+      ]
+    },
+    "warmup": {
+      "title": "Entrada en calor (8 minutos)",
+      "steps": [
+        "Temperatura, 1 min: jumping jacks o saltar la soga.",
+        "Hombros, 2 min: band dislocates ×10, pull-aparts con banda ×15, rotación externa con banda ×10 por lado.",
+        "Escápulas, 1,5 min: scap pull-ups ×8 colgado de la barra y scap push-ups ×8 apoyado en las anillas.",
+        "Muñecas, 1 min: tu rutina de siempre.",
+        "Hombros y codos, 1 min: German hang 20 s y support hold en anillas 30 s.",
+        "Piernas, 1,5 min: 10 sentadillas profundas lentas y 5 zancadas con rotación por lado."
+      ],
+      "text": ["Después, 1 o 2 series de aproximación del primer ejercicio."]
+    },
+    "sesion": {
+      "title": "Cómo se hace una sesión",
+      "list": [
+        "EMOM alternado de 20 minutos: al empezar cada minuto impar hacés las reps de tracción, y al empezar cada minuto par las de empuje. Lo que sobra del minuto es tu descanso. Son 10 series de cada ejercicio.",
+        "A1/A2: una serie de A1, 90 segundos de descanso, una serie de A2, 90 segundos y repetís.",
+        "Cortá cada serie a 1–2 reps del fallo, salvo donde dice «cerca del fallo».",
+        "Si el día viene muy apretado, hacés solo la parte de tracción y empuje (20–25 min) y cuenta como sesión hecha."
+      ]
+    },
+    "pesos": {
+      "title": "Pesos de los bloques nuevos",
+      "list": [
+        "Peso de 5 reps: el lastre con el que llegás justo a 5 reps limpias. Lo buscás el primer lunes con series de aproximación de 3 reps.",
+        "Peso de 7 reps: unos 2,5–5 kg menos que el de 5. Lo confirmás el primer miércoles.",
+        "Si en la semana 1 un peso te queda muy liviano, subís 2,5 kg. Si en una semana no completás las series, repetís esa semana.",
+        "Bloque de resistencia: en la semana 1 elegís la banda con la que llegás a unas 20 dominadas y la variante de flexiones en anillas con la que llegás a unas 12."
+      ]
+    },
+    "descarga": {
+      "title": "Semana de descarga y test",
+      "text": ["Hacés la mitad de reps y series con los mismos pesos. En la semana de descarga hacés los tests: una serie al máximo de cada ejercicio con peso corporal (fuerza el jueves o viernes, isométricos el sábado) y los cargás en Metas con el botón +."]
+    },
+    "discos": {
+      "title": "Reparto de discos",
+      "table": {
+        "head": ["Dónde", "Discos", "Total"],
+        "rows": [
+          ["Barra (fija, no se toca)", "Barra de 10 kg + 2×10 + 2×5", "40 kg"],
+          ["Cinturón de lastre", "1×10 + 4×3 + 2×2,5", "hasta 27 kg"],
+          ["Mochila (flexiones y búlgara)", "Los mismos discos del cinturón", "hasta 27 kg"]
+        ]
+      }
+    },
+    "rodilla": {
+      "title": "Rodilla izquierda",
+      "warn": true,
+      "text": ["Empezá siempre los ejercicios a una pierna con la izquierda, y que la derecha haga las mismas reps aunque pueda más. Un dolor leve (hasta 3 de 10) que no empeora al día siguiente es aceptable. Si es punzante o va en aumento, cortá ese ejercicio y consultalo con un kinesiólogo."]
+    },
+    "prilepin": {
+      "title": "Tabla de Prilepin para isométricos",
+      "table": {
+        "head": ["Máximo", "Por serie", "Series", "Total"],
+        "rows": [
+          ["26–33 s", "16–20 s", "3–4", "60–76 s"],
+          ["19–25 s", "12–16 s", "4–5", "52–65 s"],
+          ["13–18 s", "9–12 s", "4–5", "45–60 s"],
+          ["8–12 s", "6–8 s", "5–6", "36–48 s"]
+        ]
+      },
+      "text": ["Tu máximo sale del último test. La franja gris del cronómetro es la duración por serie que te toca."]
+    }
+  },
+  "glossary": [
+    ["EMOM", "Every minute on the minute", "Al empezar cada minuto hacés las reps indicadas, y lo que sobra del minuto es descanso."],
+    ["EMOM alternado", "", "EMOM de 20 minutos donde los minutos impares son de tracción y los pares de empuje. Son 10 series de cada ejercicio."],
+    ["Peso de 5 reps / de 7 reps", "5RM / 7RM", "El lastre con el que llegás justo a 5 (o 7) reps limpias. Se busca en la semana de calibración."],
+    ["Banda", "Band-assisted", "Banda elástica colgada de la barra bajo los pies o las rodillas que te ayuda en la subida de la dominada."],
+    ["1RM", "One-rep max", "La carga máxima con la que podés hacer una sola repetición."],
+    ["A1 / A2", "Superset", "Dos ejercicios que se alternan serie por serie, con descanso entre medio, para ahorrar tiempo."],
+    ["Adv tuck", "Advanced tuck", "Variante de tuck con la espalda plana y las rodillas un poco más lejos del pecho. Más difícil que el tuck."],
+    ["B-stance", "Kickstand", "Posición con casi todo el peso en una pierna y la otra apenas apoyada atrás para equilibrio. Paso intermedio entre dos piernas y una pierna."],
+    ["Band dislocates", "", "Pasar una banda elástica con brazos estirados por delante y por detrás del cuerpo. Movilidad de hombro."],
+    ["Bloque", "Mesocycle", "Grupo de semanas con un plan de progresión, que termina en una semana de descarga."],
+    ["Búlgara", "Bulgarian split squat", "Sentadilla a una pierna con el pie de atrás apoyado en una silla o banco."],
+    ["BW", "Bodyweight", "Peso corporal. «1.2x BW» significa tu peso corporal más un 20% de lastre."],
+    ["Calibración", "", "Primera semana del bloque, donde buscás los pesos y reps de arranque sin ir al fallo."],
+    ["Descarga", "Deload", "Semana de recuperación con la mitad de volumen para asimilar el trabajo."],
+    ["Doble progresión", "", "Primero subís las reps hasta el techo del rango y después subís la carga o la dificultad, volviendo al piso del rango."],
+    ["Excéntrico / negativa", "Eccentric", "La fase de bajada de un movimiento, hecha de forma lenta y controlada."],
+    ["Front lever", "FL", "Colgado de la barra, cuerpo horizontal boca arriba con brazos estirados."],
+    ["Front lever raises", "", "Desde colgado, subir el cuerpo con brazos estirados hasta la posición de front lever (en tuck o adv tuck) y bajar controlado."],
+    ["Front lever rows", "FL rows", "Remos manteniendo el cuerpo en posición de front lever (tuck o adv tuck)."],
+    ["German hang", "", "Colgado de la barra o anillas con los brazos detrás del cuerpo. Estira hombros y acondiciona codos."],
+    ["Handstand", "HS", "Parada de manos."],
+    ["HSPU", "Handstand push-up", "Flexión en parada de manos."],
+    ["Isométrico", "Isometric", "Mantener una posición sin movimiento, como un handstand o un front lever."],
+    ["L-sit", "", "Apoyo con brazos estirados y piernas horizontales al frente, formando una L."],
+    ["Lastre", "Weighted", "Peso extra colgado del cinturón."],
+    ["Nordic curl", "", "De rodillas con los tobillos trabados, bajar el torso hacia adelante frenando con los isquiotibiales."],
+    ["Peso muerto rumano", "Romanian deadlift, RDL", "Bisagra de cadera con piernas casi estiradas, bajando la barra hasta debajo de las rodillas. Trabaja isquios y glúteos."],
+    ["Planche", "PL", "Apoyo con brazos estirados y el cuerpo horizontal sin tocar el piso."],
+    ["Planche lean", "", "En posición de flexión con los brazos estirados, inclinarte hacia adelante hasta que los hombros pasen bien por delante de las manos y sostener."],
+    ["Prilepin", "", "Tabla que indica cuántas reps o segundos totales conviene hacer según la intensidad o tu máximo."],
+    ["PR", "Personal record", "Tu mejor marca: más kg para las mismas reps, más reps con el mismo peso o más segundos."],
+    ["Reps en reserva", "RIR", "Cuántas repeticiones más podrías hacer al terminar una serie. Acá se busca dejar 1–2."],
+    ["RTO", "Rings turned out", "Anillas giradas hacia afuera en el punto de apoyo, con las palmas mirando al frente."],
+    ["Rotación externa", "External rotation", "Girar el brazo hacia afuera con el codo pegado al cuerpo. Protege el manguito rotador."],
+    ["Skill", "", "Trabajo técnico que podés practicar varios minutos sin fatigarte mucho, como el handstand."],
+    ["Straddle", "", "Posición con las piernas abiertas. Paso intermedio entre tuck y full en palancas y planche."],
+    ["Support hold", "", "Mantenerse arriba en las anillas o paralelas con brazos estirados."],
+    ["Tuck", "", "Posición con las rodillas pegadas al pecho. Es la versión más fácil de las palancas y la planche."],
+    ["Tuck planche", "", "Planche con las rodillas pegadas al pecho y la espalda redondeada."]
+  ]
+}
