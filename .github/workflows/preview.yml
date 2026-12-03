@@ -1,6 +1,8 @@
 name: Preview
 
-# Cada PR: chequeos → build → canal de preview con su propia URL (se comenta en el PR, dura 7 días).
+# Cada PR: chequeos → build en modo local → canal de preview con su propia URL (se comenta en el PR, dura 7 días).
+# Modo local (como `pnpm dev:local`): localStorage, sin login ni Firestore. Los dominios de preview no están
+# autorizados en Firebase Auth y así el preview no toca los datos de producción. Cada PR arranca vacío.
 on:
   pull_request:
 
@@ -14,6 +16,7 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       upload-dist: true
+      local: true
     secrets: inherit
 
   preview:
@@ -21,8 +24,8 @@ jobs:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist

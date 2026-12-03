@@ -52,22 +52,26 @@ pnpm test:rules    # reglas de Firestore en el emulador (necesita Java)
 
 ## Repo y CI/CD
 
-1. Creá el repo privado en GitHub (vacío) y subí el código:
+Repo: `Eliasusu/waby-app-demo` (privado, ya creado y subido).
+
+1. **Variables del repo:** las seis `VITE_FIREBASE_*` del `.env`. No son secretas (van en el JS público), pero así no quedan en el código:
    ```bash
-   git remote add origin git@github.com:Eliasusu/<repo>.git
-   git push -u origin main
+   gh variable set -f <(grep -E '^VITE_FIREBASE_' .env)
+   gh variable list   # tienen que aparecer las seis
    ```
 2. **Cuenta de servicio** para que Actions deploye:
    ```bash
    pnpm exec firebase init hosting:github
    ```
    Elegí el repo; crea la cuenta de servicio y el secret `FIREBASE_SERVICE_ACCOUNT_WABY_APP`. Cuando pregunte si querés crear workflows, decí **que no** (ya están en `.github/workflows`).
-   Para que también despliegue las reglas, en Google Cloud → IAM sumale a esa cuenta el rol **Firebase Rules Admin**.
-3. **Variables del repo** (Settings → Secrets and variables → Actions → *Variables*): las seis `VITE_FIREBASE_*` del `.env`. No son secretas (van en el JS público), pero así no quedan en el código.
-4. Listo:
-   - **push a `main`** → tipos + lint + tests → build → producción.
-   - **PR** → lo mismo → canal de preview con URL propia, comentada en el PR (dura 7 días).
-   - **cambios en `firestore.rules`** → tests de reglas en el emulador → deploy de reglas.
+3. **Permiso para las reglas:** Google Cloud → IAM (proyecto `waby-app`) → editá la cuenta de servicio que creó el paso 2 (`github-action-…@waby-app.iam.gserviceaccount.com`) → sumale el rol **Firebase Rules Admin**.
+4. **Probar:** `gh workflow run deploy.yml && gh run watch`.
+
+Qué corre:
+- **push a `main`** → tipos + lint + tests → build → producción.
+- **PR** → lo mismo, pero buildeado en **modo local** (como `pnpm dev:local`: localStorage, sin login) → canal de preview con URL propia, comentada en el PR (dura 7 días). Cada preview arranca vacío: para tener datos, importá la rutina desde Config.
+- **cambios en `firestore.rules`** → tests de reglas en el emulador → deploy de las reglas.
+- **Índices:** no se despliegan desde CI (hoy no hay ninguno). Si algún día hacen falta: `pnpm exec firebase deploy --only firestore:indexes`.
 
 ## Cambiar la rutina
 

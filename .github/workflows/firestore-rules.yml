@@ -1,26 +1,27 @@
 name: Firestore rules
 
 # Cuando cambian las reglas: se prueban contra el emulador y, si pasan, se despliegan.
-# La cuenta de servicio necesita además el rol "Firebase Rules Admin" (ver README).
+# Solo reglas: la cuenta de servicio necesita además el rol "Firebase Rules Admin" (ver README).
+# Los índices (firestore.indexes.json) se despliegan a mano: `pnpm exec firebase deploy --only firestore:indexes`.
 on:
   push:
     branches: [main]
-    paths: [firestore.rules, firestore.indexes.json, tests/rules.test.ts]
+    paths: [firestore.rules, tests/rules.test.ts]
   pull_request:
-    paths: [firestore.rules, firestore.indexes.json, tests/rules.test.ts]
+    paths: [firestore.rules, tests/rules.test.ts]
   workflow_dispatch:
 
 jobs:
   rules:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -33,4 +34,4 @@ jobs:
         run: |
           echo "$SA" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          pnpm exec firebase deploy --only firestore --project waby-app --non-interactive
+          pnpm exec firebase deploy --only firestore:rules --project waby-app --non-interactive
