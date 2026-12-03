@@ -67,6 +67,6 @@ users/{uid}/goals/{key}           { key, target }
 
 ## Fuera de alcance (por ahora)
 
-- Testers y rutinas propias por usuario (MVP siguiente).
+- Testers y rutinas propias por usuario (MVP siguiente). Propuesta en [docs/propuestas/version-abierta.md](docs/propuestas/version-abierta.md).
 - Pantalla para administrar la lista de acceso (se edita en la consola).
 - RPE y switch de calentamiento de Lastre.
