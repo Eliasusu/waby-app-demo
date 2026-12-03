@@ -37,7 +37,10 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
-body { background: var(--ground); color: var(--text); font: 15px/1.4 var(--sans); overscroll-behavior: none; }
+/* Mismo fondo que .app: si el viewport no llega al borde (barra de gestos, home indicator), no se ve una franja de otro color. */
+html, body { background: var(--bg); }
+body { color: var(--text); font: 15px/1.4 var(--sans); overscroll-behavior: none; }
+@media (min-width: 600px) { html, body { background: var(--ground); } }
 button { font: inherit; color: inherit; }
 button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #root { height: 100%; }

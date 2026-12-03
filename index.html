@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Waby</title>
     <meta name="description" content="Demo de Waby: tu rutina por bloques, serie por serie." />
-    <meta name="theme-color" content="#F5F4EE" />
+    <meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Waby" />
@@ -18,7 +19,12 @@
       // Tema guardado antes de pintar, para que el splash no parpadee.
       try {
         var t = JSON.parse(localStorage.getItem('waby-theme') || '{}');
-        if (t.theme && t.theme !== 'system') document.documentElement.setAttribute('data-theme', t.theme);
+        if (t.theme && t.theme !== 'system') {
+          document.documentElement.setAttribute('data-theme', t.theme);
+          // Tema forzado: las dos metas toman el fondo de ese tema, sin importar el modo del sistema.
+          var c = t.theme === 'dark' ? '#1C1B19' : '#F5F4EE';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
         if (t.accent) document.documentElement.setAttribute('data-accent', t.accent);
       } catch (e) {}
     </script>

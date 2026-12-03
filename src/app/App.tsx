@@ -30,9 +30,15 @@ export function applyTheme(theme: string, accent: string) {
   } catch {
     /* nada */
   }
-  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || '#F5F4EE');
+  // Con tema 'system' cada meta vuelve a su color por modo; con tema forzado, las dos toman el fondo de ese tema.
+  const forced = theme === 'system' ? null : getComputedStyle(root).getPropertyValue('--bg').trim();
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+    const isDark = m.media.includes('dark');
+    m.content = forced || (isDark ? THEME_COLOR.dark : THEME_COLOR.light);
+  });
 }
+
+const THEME_COLOR = { light: '#F5F4EE', dark: '#1C1B19' };
 
 function Splash({ out }: { out: boolean }) {
   return (
