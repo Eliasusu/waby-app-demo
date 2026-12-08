@@ -8,3 +8,6 @@ dev-dist
 # Datos personales exportados de la rutina vieja: se importan desde Config, no van al repo.
 import/
 .vault
+.claude
+.agents
+skills-lock.json
