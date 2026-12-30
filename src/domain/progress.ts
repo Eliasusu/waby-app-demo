@@ -56,7 +56,9 @@ export interface GoalCard {
   progress?: number;
 }
 
-export function goalCard(a: Assessment, exercise: Exercise, tests: Record<string, AssessmentLog>, goal?: Goal): GoalCard {
+export function goalCard(a: Assessment, exercise: Exercise, tests: Record<string, AssessmentLog>, rawGoal?: Goal): GoalCard {
+  // Un doc `{key}` sin target numérico (meta quitada en versiones viejas) cuenta como sin meta.
+  const goal = rawGoal && Number.isFinite(rawGoal.target) ? rawGoal : undefined;
   const h = testHistory(tests, a.key);
   const last = h[h.length - 1];
   const prev = h[h.length - 2];

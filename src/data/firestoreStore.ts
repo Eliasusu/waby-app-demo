@@ -9,6 +9,7 @@ import {
 } from 'firebase/auth';
 import {
   collection,
+  deleteDoc,
   deleteField,
   doc,
   getDoc,
@@ -140,7 +141,8 @@ export function createFirestoreStore(app: FirebaseApp): Store {
     },
     async saveGoal(uid, key, target) {
       const ref = doc(sub(uid, 'goals'), key);
-      void setDoc(ref, target === null ? { key, target: deleteField() } : { key, target }, { merge: true });
+      if (target === null) void deleteDoc(ref);
+      else void setDoc(ref, { key, target }, { merge: true });
     },
     async saveSettings(uid, patch) {
       void setDoc(userDoc(uid), { settings: clean(patch) }, { merge: true });
