@@ -1,14 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { num, type PrilepinRow } from '../domain';
+import { useEffect, useReducer } from 'react';
+import {
+  HOLD_RING_CIRCUMFERENCE as C,
+  HOLD_RING_RADIUS as R,
+  holdFullLap,
+  holdIsRecord,
+  holdReducer,
+  holdRing,
+  initHold,
+  nextHit,
+  num,
+  toggleHold,
+  type PrilepinRow,
+} from '../domain';
 import { Sheet, Stepper, buzz, useWakeLock } from './components';
-
-const R = 52;
-const C = 2 * Math.PI * R;
 
 /**
  * Cronómetro de hold de Lastre. La vuelta completa del anillo es tu mejor marca; la franja gris,
  * la duración por serie de Prilepin. Al igualar la marca el arco pulsa; al superarla arranca una
- * segunda vuelta más fina y el número pasa al color de acento.
+ * segunda vuelta más fina y el número pasa al color de acento. La máquina de estados vive en el
+ * dominio (`holdReducer`); acá quedan los timers, la vibración y el render.
  */
 export function TimerSheet({
   title,
@@ -16,6 +26,7 @@ export function TimerSheet({
   best,
   band,
   initial,
+  countsForRecord = true,
   onSave,
   onClose,
   onDelete,
@@ -25,76 +36,48 @@ export function TimerSheet({
   best?: number;
   band?: PrilepinRow;
   initial?: number;
+  /** Falso si la serie no puede ser récord (descarga, EMOM): no se avisa PR. */
+  countsForRecord?: boolean;
   onSave: (secs: number) => void;
   onClose: () => void;
   onDelete?: () => void;
 }) {
-  const full = best ?? (band ? Math.round(band.perSet[1] * 1.33) : 20);
-  const [state, setState] = useState<'idle' | 'count' | 'run' | 'done'>(initial !== undefined ? 'done' : 'idle');
-  const [count, setCount] = useState(3);
-  const [secs, setSecs] = useState(initial ?? 0);
-  const [manual, setManual] = useState(initial ?? 0);
-  const [hit, setHit] = useState({ tie: false, beat: false });
-  const startAt = useRef(0);
-  const tick = useRef<number | undefined>(undefined);
+  const full = holdFullLap(best, band);
+  const [hold, dispatch] = useReducer(holdReducer, initial, initHold);
+  const { phase: state, count, secs, manual, hit } = hold;
   useWakeLock(state === 'count' || state === 'run');
 
-  const stop = () => {
-    window.clearInterval(tick.current);
-    tick.current = undefined;
-  };
-  useEffect(() => stop, []);
-
-  const reset = () => {
-    stop();
-    setState('idle');
-    setSecs(0);
-    setHit({ tie: false, beat: false });
-  };
-
-  const toggle = () => {
-    if (state === 'idle') {
-      setState('count');
-      setCount(3);
-      let c = 3;
-      tick.current = window.setInterval(() => {
-        c--;
-        if (c > 0) return setCount(c);
-        stop();
-        buzz(30);
-        setState('run');
-        setSecs(0);
-        startAt.current = Date.now();
-        tick.current = window.setInterval(() => setSecs((Date.now() - startAt.current) / 1000), 100);
-      }, 1000);
-    } else if (state === 'count') reset();
-    else if (state === 'run') {
-      stop();
-      const s = Math.floor((Date.now() - startAt.current) / 1000);
-      setSecs(s);
-      setManual(s);
-      setState('done');
+  useEffect(() => {
+    if (state === 'count') {
+      const id = window.setInterval(() => dispatch({ type: 'countTick', now: Date.now() }), 1000);
+      return () => window.clearInterval(id);
     }
+    if (state === 'run') {
+      buzz(30);
+      const id = window.setInterval(() => dispatch({ type: 'runTick', now: Date.now() }), 100);
+      return () => window.clearInterval(id);
+    }
+  }, [state]);
+
+  const reset = () => dispatch({ type: 'reset' });
+  const toggle = () => {
+    const action = toggleHold(hold, Date.now());
+    if (action) dispatch(action);
   };
 
   useEffect(() => {
-    if (state !== 'run' || best === undefined) return;
-    if (!hit.tie && secs >= best) {
-      buzz(40);
-      setHit((h) => ({ ...h, tie: true }));
-    }
-    if (!hit.beat && secs >= best + 1) {
-      buzz([40, 60, 40]);
-      setHit({ tie: true, beat: true });
-    }
-  }, [secs, state, best, hit]);
+    if (state !== 'run' || !countsForRecord) return;
+    const next = nextHit(hit, secs, best);
+    if (next.hit === hit) return;
+    if (next.cue === 'beat') buzz([40, 60, 40]);
+    else if (next.cue === 'tie') buzz(40);
+    dispatch({ type: 'hit', hit: next.hit });
+  }, [secs, state, best, hit, countsForRecord]);
 
   const shown = state === 'done' ? manual : secs;
-  const arc = C * (1 - Math.min(shown, full) / full);
-  const arc2 = C * (1 - Math.min(Math.max(shown - full, 0), full) / full);
-  const goalDash = band ? `${(C * (band.perSet[1] - band.perSet[0])) / full} ${C}` : `0 ${C}`;
-  const goalOff = band ? -((C * band.perSet[0]) / full) : 0;
-  const pr = best !== undefined && shown > best;
+  const { arc, arc2, goalDash, goalOff } = holdRing(shown, full, band);
+  const pr = holdIsRecord(shown, best, countsForRecord);
+  const setManual = (value: number) => dispatch({ type: 'adjust', value });
 
   const hint =
     state === 'idle'

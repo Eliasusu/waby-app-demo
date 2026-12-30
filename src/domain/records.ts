@@ -49,7 +49,16 @@ export function flatten(program: Program, logs: Record<string, TrainingLog>): Fl
 }
 
 const before = (a: FlatSet, b: FlatSet) => a.date < b.date || (a.date === b.date && a.at < b.at);
-const counts = (s: FlatSet) => s.kind === 'sets' && !s.deload;
+
+/** Solo las series normales de una semana normal cuentan para récords: no la descarga ni los EMOM. */
+export const countsForRecord = (s: { kind: TrainingItem['kind']; deload: boolean }) => s.kind === 'sets' && !s.deload;
+const counts = countsForRecord;
+
+/**
+ * Regla única de récord en ejercicios de tiempo: superar estrictamente la mejor marca previa.
+ * Igualarla no es récord y, sin marca previa (primera vez), tampoco.
+ */
+export const beatsTimeRecord = (seconds: number, best: number | undefined): boolean => best !== undefined && seconds > best;
 
 /**
  * PR: una serie que ninguna serie anterior del mismo ejercicio iguala o supera.
@@ -61,7 +70,7 @@ export function isPR(set: FlatSet, all: FlatSet[]): boolean {
   if (!counts(set)) return false;
   const prev = all.filter((p) => p !== set && p.exerciseId === set.exerciseId && counts(p) && before(p, set));
   if (prev.length === 0) return false;
-  if (set.metric === 'TIME') return prev.every((p) => p.v < set.v);
+  if (set.metric === 'TIME') return beatsTimeRecord(set.v, Math.max(...prev.map((p) => p.v)));
   return !prev.some((p) => p.kg >= set.kg && p.v >= set.v);
 }
 

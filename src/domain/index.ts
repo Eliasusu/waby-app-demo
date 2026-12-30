@@ -10,6 +10,8 @@ export * from './program';
 export * from './logs';
 export * from './calendar';
 export * from './records';
+export * from './holdTimer';
+export * from './setEntry';
 export * from './progress';
 export * from './format';
 export * from './legacy';

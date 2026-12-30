@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { useApp } from '../app/context';
 import {
   addDays,
+  buildSetSave,
+  countsForRecord,
+  initialSetValues,
   capitalize,
   findWeek,
   fmtSet,
   fmtSummary,
   glossaryFor,
   isDeload,
-  isPR,
   isoWeekday,
   lastFor,
   locate,
@@ -22,7 +24,6 @@ import {
   weekSlots,
   weekdayName,
   weekdayShort,
-  type FlatSet,
   type Mesocycle,
   type PlanWeek,
   type SetLog,
@@ -38,12 +39,6 @@ export function slotLabel(m: Mesocycle, s: SlotState['slot']) {
   const d = m.days[s.day];
   if (d.name.startsWith('Día')) return `${s.day} · ${weekdayShort(s.weekday)}`;
   return capitalize(weekdayShort(s.weekday));
-}
-
-/** Primer número después de "×" ("4 × 6–8" → 6) o entre paréntesis en EMOM ("(15 reps)" → 15). */
-function suggestedReps(presc: string): number | undefined {
-  const m = presc.match(/\((\d+) reps\)/) ?? presc.match(/×\s*(\d+)/) ?? presc.match(/(\d+)\s*(?:–\d+)?\s*por minuto/);
-  return m ? Number(m[1]) : undefined;
 }
 
 export function Train() {
@@ -297,37 +292,24 @@ function ItemBlock({ item, plan, state, logDate }: { item: TrainingItem; plan: P
       setEditing(null);
       return;
     }
-    const at = logged[index]?.at ?? new Date().toISOString();
-    const set: SetLog = { v: s.v, at, ...(s.kg !== undefined ? { kg: s.kg } : {}) };
-    const candidate: FlatSet = {
+    const { set, isRecord } = buildSetSave({
+      item,
+      meso,
+      week: plan.week,
       logId,
-      itemKey: item.key,
       index,
-      exerciseId: ex.id,
-      metric: ex.metricType,
-      kind: item.kind,
-      deload: isDeload(meso, plan.week),
       date: logDate,
-      at,
-      v: s.v,
-      kg: s.kg ?? 0,
-    };
-    const others = flat.filter((f) => !(f.logId === logId && f.itemKey === item.key && f.index === index));
-    if (isPR(candidate, [...others, candidate])) app.toast(`¡Nuevo PR! ${fmtSet(item, set)}`);
+      now: new Date().toISOString(),
+      existingAt: logged[index]?.at,
+      value: s,
+      flat,
+    });
+    if (isRecord) app.toast(`¡Nuevo PR! ${fmtSet(item, set)}`);
     store.saveSet(user.uid, ref, item.key, index, set);
     setEditing(null);
   };
 
-  const defaults = (index: number) => {
-    const cur = logged[index];
-    const prevHere = logged[index - 1] ?? Object.values(logged).pop();
-    const prevTime = last?.sets[index] ?? last?.sets[last.sets.length - 1];
-    const src = cur ?? prevHere ?? prevTime;
-    return {
-      kg: src?.kg ?? ex.defaultKg ?? 0,
-      v: src?.v ?? suggestedReps(presc) ?? (time ? 10 : 5),
-    };
-  };
+  const defaults = (index: number) => initialSetValues({ index, logged, lastSets: last?.sets, defaultKg: ex.defaultKg, presc, time });
 
   return (
     <section className="group">
@@ -402,6 +384,7 @@ function ItemBlock({ item, plan, state, logDate }: { item: TrainingItem; plan: P
           subtitle={`${item.name} · ${presc}`}
           best={tctx.best}
           band={tctx.band}
+          countsForRecord={countsForRecord({ kind: item.kind, deload: isDeload(meso, plan.week) })}
           initial={logged[editing.index]?.v}
           onSave={(secs) => save(editing.index, { v: secs })}
           onDelete={logged[editing.index] ? () => save(editing.index, null) : undefined}
