@@ -3,6 +3,8 @@ import legacyJson from './fixtures/legacy-sample.json';
 import {
   PROGRAMS,
   addPause,
+  beatsTimeRecord,
+  countsForRecord,
   buildSchedule,
   convertLegacy,
   flatten,
@@ -18,6 +20,7 @@ import {
   setsFor,
   suggest,
   weeklyWeight,
+  type FlatSet,
   type TrainingLog,
 } from './index';
 
@@ -202,5 +205,34 @@ describe('importación del artifact', () => {
     expect(rdl.kg).toBe(40);
     expect(r.tests.map((t) => t.id)).toEqual(['w2026-10-19', 'w2026-11-30']);
     expect(r.body).toHaveLength(3);
+  });
+});
+
+describe('definición única de récord', () => {
+  it('beatsTimeRecord: estricto y sin marca previa no hay récord', () => {
+    expect(beatsTimeRecord(21, 20)).toBe(true);
+    expect(beatsTimeRecord(20, 20)).toBe(false);
+    expect(beatsTimeRecord(0, 0)).toBe(false);
+    expect(beatsTimeRecord(1, 0)).toBe(true);
+    expect(beatsTimeRecord(10, undefined)).toBe(false);
+  });
+  it('countsForRecord: ni descarga ni EMOM', () => {
+    expect(countsForRecord({ kind: 'sets', deload: false })).toBe(true);
+    expect(countsForRecord({ kind: 'sets', deload: true })).toBe(false);
+    expect(countsForRecord({ kind: 'emom', deload: false })).toBe(false);
+  });
+  it('isPR en tiempo usa la mayor marca previa, no la última', () => {
+    const mk = (index: number, date: string, v: number, extra: object = {}): FlatSet => ({ logId: `l${date}`, itemKey: 'k', index, exerciseId: 'e', metric: 'TIME', kind: 'sets', deload: false, date, at: date, v, kg: 0, ...extra });
+    const a = mk(0, '2026-01-01', 30);
+    const b = mk(0, '2026-01-02', 20);
+    const c = mk(0, '2026-01-03', 25);
+    expect(isPR(c, [a, b, c])).toBe(false);
+    expect(isPR(mk(0, '2026-01-03', 31), [a, b, mk(0, '2026-01-03', 31)])).toBe(true);
+    // una descarga previa más larga no cuenta como marca
+    const d = mk(0, '2026-01-00', 99, { deload: true });
+    const e = mk(0, '2026-01-04', 31);
+    expect(isPR(e, [d, a, e])).toBe(true);
+    // si lo único previo no cuenta, es la primera vez
+    expect(isPR(e, [d, e])).toBe(false);
   });
 });
