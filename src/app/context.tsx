@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { AppUser, Store, SyncState } from '../data';
-import type { FlatSet, GuideSection, IsoDate, Program, Schedule, UserData } from '../domain';
+import type { FlatSet, GuideSection, IsoDate, Program, Schedule, TestMark, UserData } from '../domain';
 
 export type Tab = 'entrenar' | 'bloques' | 'metas' | 'config';
 
@@ -30,6 +30,8 @@ export interface AppCtx {
   schedule: Schedule;
   today: IsoDate;
   flat: FlatSet[];
+  /** Marcas de los tests de ejercicios de tiempo. */
+  marks: TestMark[];
   prs: Set<string>;
   tab: Tab;
   go: (tab: Tab, focus?: Focus) => void;

@@ -234,7 +234,7 @@ type Editing = { index: number } | null;
 
 function ItemBlock({ item, plan, state, logDate }: { item: TrainingItem; plan: PlanWeek; state: SlotState; logDate: string }) {
   const app = useApp();
-  const { program, data, store, user, prs, flat } = app;
+  const { program, data, store, user, prs, flat, marks } = app;
   const [editing, setEditing] = useState<Editing>(null);
   const meso = plan.meso;
   const presc = prescFor(item, meso, plan.week);
@@ -303,6 +303,7 @@ function ItemBlock({ item, plan, state, logDate }: { item: TrainingItem; plan: P
       existingAt: logged[index]?.at,
       value: s,
       flat,
+      marks,
     });
     if (isRecord) app.toast(`¡Nuevo PR! ${fmtSet(item, set)}`);
     store.saveSet(user.uid, ref, item.key, index, set);

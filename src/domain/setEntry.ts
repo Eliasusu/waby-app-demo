@@ -1,6 +1,6 @@
 import { isDeload, type Mesocycle, type TrainingItem } from './program';
 import type { SetLog } from './logs';
-import { isPR, type FlatSet } from './records';
+import { isPR, type FlatSet, type TestMark } from './records';
 
 /** Primer número después de "×" ("4 × 6–8" → 6) o entre paréntesis en EMOM ("(15 reps)" → 15). */
 export function suggestedReps(presc: string): number | undefined {
@@ -48,11 +48,13 @@ export interface BuildSetInput {
   value: { kg?: number; v: number };
   /** Todas las series anotadas (`flatten`). */
   flat: FlatSet[];
+  /** Marcas de los tests (`testMarks`): cuentan como marca previa en ejercicios de tiempo. */
+  marks?: TestMark[];
 }
 
 /** Arma la serie a guardar y dice si es récord (misma definición que `isPR`). */
 export function buildSetSave(input: BuildSetInput): { set: SetLog; isRecord: boolean } {
-  const { item, meso, week, logId, index, date, now, existingAt, value, flat } = input;
+  const { item, meso, week, logId, index, date, now, existingAt, value, flat, marks } = input;
   const ex = item.exercise!;
   const at = existingAt ?? now;
   const set: SetLog = { v: value.v, at, ...(value.kg !== undefined ? { kg: value.kg } : {}) };
@@ -70,5 +72,5 @@ export function buildSetSave(input: BuildSetInput): { set: SetLog; isRecord: boo
     kg: value.kg ?? 0,
   };
   const others = flat.filter((f) => !(f.logId === logId && f.itemKey === item.key && f.index === index));
-  return { set, isRecord: isPR(candidate, [...others, candidate]) };
+  return { set, isRecord: isPR(candidate, [...others, candidate], marks) };
 }

@@ -4,6 +4,7 @@ import {
   PROGRAMS,
   addPause,
   beatsTimeRecord,
+  bestTime,
   countsForRecord,
   buildSchedule,
   convertLegacy,
@@ -19,6 +20,7 @@ import {
   sessionId,
   setsFor,
   suggest,
+  testMarks,
   weeklyWeight,
   type FlatSet,
   type TrainingLog,
@@ -234,5 +236,48 @@ describe('definición única de récord', () => {
     expect(isPR(e, [d, a, e])).toBe(true);
     // si lo único previo no cuenta, es la primera vez
     expect(isPR(e, [d, e])).toBe(false);
+  });
+  describe('base única de récord en tiempo (series que cuentan + tests)', () => {
+    const mk = (date: string, v: number, extra: object = {}): FlatSet => ({ logId: `l${date}`, itemKey: 'k', index: 0, exerciseId: 'e', metric: 'TIME', kind: 'sets', deload: false, date, at: date, v, kg: 0, ...extra });
+    const mark = (date: string, v: number) => ({ exerciseId: 'e', date, v });
+
+    it('superar un test es PR aunque sea la primera serie', () => {
+      const s = mk('2026-01-05', 31);
+      expect(isPR(s, [s], [mark('2026-01-01', 30)])).toBe(true);
+    });
+    it('igualar o no superar el test no es PR', () => {
+      expect(isPR(mk('2026-01-05', 30), [mk('2026-01-05', 30)], [mark('2026-01-01', 30)])).toBe(false);
+      expect(isPR(mk('2026-01-05', 25), [mk('2026-01-05', 25)], [mark('2026-01-01', 30)])).toBe(false);
+    });
+    it('un test posterior a la serie o de otro ejercicio no cuenta', () => {
+      const a = mk('2026-01-02', 20);
+      const s = mk('2026-01-05', 31);
+      expect(isPR(s, [a, s], [mark('2026-01-06', 60)])).toBe(true);
+      expect(isPR(s, [a, s], [{ exerciseId: 'otro', date: '2026-01-01', v: 60 }])).toBe(true);
+      expect(isPR(s, [s], [mark('2026-01-06', 60)])).toBe(false);
+    });
+    it('sin series ni tests previos no es PR', () => {
+      const s = mk('2026-01-05', 31);
+      expect(isPR(s, [s], [])).toBe(false);
+    });
+    it('la base es el máximo entre series previas y tests', () => {
+      const a = mk('2026-01-02', 40);
+      const s = mk('2026-01-05', 35);
+      expect(isPR(s, [a, s], [mark('2026-01-01', 30)])).toBe(false);
+      expect(isPR(s, [mk('2026-01-02', 20), s], [mark('2026-01-01', 30)])).toBe(true);
+    });
+    it('bestTime ignora descarga y EMOM y suma el test: coincide con isPR', () => {
+      const all = [mk('2026-01-01', 20), mk('2026-01-02', 99, { deload: true }), mk('2026-01-03', 98, { kind: 'emom' })];
+      expect(bestTime(all, 'e')).toBe(20);
+      expect(bestTime(all, 'e', 30)).toBe(30);
+      expect(bestTime([all[1]], 'e')).toBeUndefined();
+    });
+    it('testMarks toma solo los assessments de ejercicios de tiempo', () => {
+      const tests = { w1: { id: 'w1', date: '2026-01-05', values: Object.fromEntries(program.assessments.map((a, i) => [a.key, 10 + i])) } };
+      const marks = testMarks(program, tests);
+      expect(marks.length).toBeGreaterThan(0);
+      expect(marks.length).toBeLessThan(program.assessments.length + 1);
+      expect(marks.every((m) => m.date === '2026-01-05' && typeof m.v === 'number')).toBe(true);
+    });
   });
 });

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createStore, emptyData, type AuthState, type SyncState } from '../data';
-import { PROGRAMS, DEFAULT_PROGRAM_ID, buildSchedule, flatten, isPR, today as todayIso, type UserData } from '../domain';
+import { PROGRAMS, DEFAULT_PROGRAM_ID, buildSchedule, flatten, isPR, testMarks, today as todayIso, type UserData } from '../domain';
 import { Glossary, GuideView, Icon, Logo, Sheet, Terms } from '../ui/components';
 import { Blocks } from '../screens/Blocks';
 import { Goals } from '../screens/Goals';
@@ -152,11 +152,12 @@ export function App() {
   const d = data ?? emptyData();
   const program = PROGRAMS[d.settings.programId] ?? PROGRAMS[DEFAULT_PROGRAM_ID];
   const schedule = useMemo(() => buildSchedule(program, d.settings), [program, d.settings]);
-  const { flat, prs } = useMemo(() => {
+  const { flat, marks, prs } = useMemo(() => {
     const flat = flatten(program, d.logs);
-    const prs = new Set(flat.filter((s) => isPR(s, flat)).map((s) => `${s.logId}|${s.itemKey}|${s.index}`));
-    return { flat, prs };
-  }, [program, d.logs]);
+    const marks = testMarks(program, d.tests);
+    const prs = new Set(flat.filter((s) => isPR(s, flat, marks)).map((s) => `${s.logId}|${s.itemKey}|${s.index}`));
+    return { flat, marks, prs };
+  }, [program, d.logs, d.tests]);
 
   const loading = auth.status === 'loading' || (auth.status === 'ready' && !data);
   const showSplash = minSplash || loading;
@@ -172,6 +173,7 @@ export function App() {
           schedule,
           today,
           flat,
+          marks,
           prs,
           tab,
           go,
